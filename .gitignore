@@ -1,0 +1,11 @@
+﻿# System
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# Node/Python artifacts (if any)
+node_modules/
+__pycache__/
+*.pyc

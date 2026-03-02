@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORM CHECK — AI Gym Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">FORM<span>CHECK</span></div>
+  <div class="status-pill">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusText">READY</span>
+  </div>
+</header>
+
+<div class="app">
+  <!-- LEFT: VIDEO -->
+  <div class="video-section">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div id="cameraPlaceholder" class="camera-placeholder">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+      </svg>
+      <p>SELECT EXERCISE & START</p>
+    </div>
+
+    <div id="videoContainer">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="rep-overlay">
+      <div class="rep-number" id="repCount">0</div>
+      <div class="rep-label">REPS</div>
+    </div>
+
+    <div class="phase-overlay" id="phaseOverlay">UP</div>
+  </div>
+
+  <!-- RIGHT: PANEL -->
+  <div class="side-panel" id="sidePanel">
+    <div class="panel-section">
+      <div class="section-label">Select Exercise</div>
+      <div class="exercise-grid">
+        <button class="exercise-btn active" data-ex="curl" onclick="selectExercise('curl', this)">
+          <span class="ex-icon">💪</span>
+          <div class="ex-info">
+            <div class="ex-name">Dumbbell Curl</div>
+            <div class="ex-desc">Elbow flexion — bicep focus</div>
+          </div>
+        </button>
+        <button class="exercise-btn" data-ex="lateral" onclick="selectExercise('lateral', this)">
+          <span class="ex-icon">🏋️</span>
+          <div class="ex-info">
+            <div class="ex-name">Lateral Raise</div>
+            <div class="ex-desc">Shoulder abduction — delt focus</div>
+          </div>
+        </button>
+        <button class="exercise-btn" data-ex="squat" onclick="selectExercise('squat', this)">
+          <span class="ex-icon">🦵</span>
+          <div class="ex-info">
+            <div class="ex-name">Squat</div>
+            <div class="ex-desc">Knee flexion — quad & glute focus</div>
+          </div>
+        </button>
+      </div>
+      <br>
+      <button class="start-btn" id="startBtn" onclick="toggleCamera()">START CAMERA</button>
+    </div>
+
+    <div id="dynamicContent">
+      <div class="idle-message">
+        <div class="big">READY</div>
+        <p>Start the camera and perform your exercise. Real-time form feedback will appear here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MediaPipe -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
